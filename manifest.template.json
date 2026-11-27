@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "id": "analyzer-interface",
+  "description": "Configure analyzer connections and inspect activity for each instrument.",
+  "license": "Apache-2.0",
+  "compatibility": {
+    "ceVersion": ">=0.1.13"
+  },
+  "capabilities": [
+    {
+      "kind": "host:db"
+    }
+  ],
+  "payload": {
+    "kind": "plugin",
+    "pluginKind": "sink",
+    "wasi": true,
+    "limits": {
+      "memoryMb": 64,
+      "timeoutMs": 5000
+    },
+    "entrypoints": [
+      "health_check",
+      "preview_result",
+      "connection_get",
+      "connection_save",
+      "activity",
+      "record_event",
+      "heartbeat",
+      "received_message",
+      "analyzers"
+    ],
+    "ui": {
+      "entry": "ui.html",
+      "uiSdkVersion": "1",
+      "nav": {
+        "label": "Analyzer interface",
+        "icon": "plug",
+        "iconPaths": [
+          "M3 15 5.5 5.5h13L21 15v4.5H3Z",
+          "M3.5 15h17",
+          "M8 11h2l1.4-3 2 4 1.4-2H17"
+        ],
+        "section": "apps"
+      },
+      "requiredCapabilities": [
+        "analyzer.configure",
+        "analyzer.monitor",
+        "analyzer.receive",
+        "analyzer.messages"
+      ]
+    },
+    "permissions": [
+      {
+        "key": "analyzer.configure",
+        "label": "Configure instrument connection",
+        "description": "Configure instrument connection."
+      },
+      {
+        "key": "analyzer.monitor",
+        "label": "View instrument activity",
+        "description": "View instrument activity."
+      },
+      {
+        "key": "analyzer.receive",
+        "label": "Run the instrument receiver",
+        "description": "Run the instrument receiver."
+      },
+      {
+        "key": "analyzer.messages",
+        "label": "View received HL7 messages",
+        "description": "Read the original instrument messages for permitted facilities."
+      }
+    ],
+    "actionPermissions": {
+      "health_check": [
+        "analyzer.configure",
+        "analyzer.monitor",
+        "analyzer.receive",
+        "analyzer.messages"
+      ],
+      "preview_result": [
+        "analyzer.configure",
+        "analyzer.monitor",
+        "analyzer.receive",
+        "analyzer.messages"
+      ],
+      "connection_get": [
+        "analyzer.configure",
+        "analyzer.monitor",
+        "analyzer.receive",
+        "analyzer.messages"
+      ],
+      "connection_save": [
+        "analyzer.configure"
+      ],
+      "activity": [
+        "analyzer.configure",
+        "analyzer.monitor",
+        "analyzer.messages"
+      ],
+      "record_event": [
+        "analyzer.receive"
+      ],
+      "heartbeat": [
+        "analyzer.receive"
+      ],
+      "received_message": [
+        "analyzer.messages"
+      ],
+      "analyzers": [
+        "analyzer.configure",
+        "analyzer.monitor",
+        "analyzer.receive",
+        "analyzer.messages"
+      ]
+    },
+    "tables": [
+      {
+        "name": "connection",
+        "primaryKey": [
+          "id"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "config",
+            "type": "jsonb",
+            "nullable": false
+          }
+        ]
+      },
+      {
+        "name": "runtime",
+        "primaryKey": [
+          "id"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "state",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "stamp",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "revision",
+            "type": "integer",
+            "nullable": false
+          }
+        ]
+      },
+      {
+        "name": "events",
+        "primaryKey": [
+          "id"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "event",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "peer",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "detail",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "analyzer",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          {
+            "columns": [
+              "analyzer"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "messages",
+        "facilityColumn": "facility",
+        "primaryKey": [
+          "id"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "facility",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "analyzer",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          {
+            "columns": [
+              "analyzer"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

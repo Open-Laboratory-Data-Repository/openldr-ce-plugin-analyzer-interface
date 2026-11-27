@@ -1,0 +1,7 @@
+Dans Analyseurs, choisissez Ajouter un analyseur dans le menu. Renseignez son identifiant unique, son nom, son émetteur HL7 et sa connexion. Sélectionnez un analyseur pour consulter son état et son activité. L’identifiant main conserve le récepteur et l’historique existants.
+
+Dans Connexion, ouvrez le menu à trois points et choisissez Configurer la connexion. Sélectionnez Écouter si l’analyseur appelle le récepteur, ou Se connecter si l’analyseur écoute. Saisissez l’adresse IP et le port, activez la connexion et enregistrez. Consultez les événements dans Activité du récepteur et les résultats dans Laboratory.
+
+Ouvrez le menu Message actions et choisissez Load synthetic message, ou collez un message HL7 dans le champ. Choisissez ensuite Preview result dans le même menu.
+
+Dans Activité du récepteur, sélectionnez un événement avec un lien pour lire les segments HL7 reçus. Il faut disposer du droit de consulter les messages HL7 de cet établissement. Choisissez Copier le message pour copier tous les segments.

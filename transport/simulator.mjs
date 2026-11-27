@@ -1,0 +1,14 @@
+import net from "node:net";
+import { readFile } from "node:fs/promises";
+if (!process.argv[2]) throw Error("Pass the HL7 file to send.");
+const message = (await readFile(process.argv[2],"utf8")).replace(/\r\n|\n/g,"\r").replace(/\r*$/,"\r");
+const control = message.split("\r")[0].split("|")[9];
+const socket = net.connect(Number(process.env.ANALYZER_PORT || 2575), process.env.ANALYZER_HOST || "127.0.0.1");
+socket.setTimeout(20000, () => socket.destroy(Error("Acknowledgment timed out.")));
+socket.on("connect", () => socket.end("\x0b" + message + "\x1c\r"));
+let reply = "";
+for await (const chunk of socket) reply += chunk.toString();
+if (!reply.startsWith("\x0bMSH|") || !reply.endsWith("\x1c\r")) throw Error("Missing framed acknowledgment.");
+const msa = reply.split("\r").find(line => line.startsWith("MSA|"));
+console.log(msa || "Missing MSA");
+if (msa !== "MSA|AA|" + control) process.exitCode = 1;

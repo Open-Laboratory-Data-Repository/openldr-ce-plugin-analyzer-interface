@@ -1,0 +1,7 @@
+In Analyzers, open the dots menu and choose Add analyzer. Set its unique ID, name, expected HL7 sender, and connection. Select an analyzer in the list to view its own status and activity. The original receiver and history use the ID main.
+
+Open Connection and choose Configure connection from the dots menu. Choose Listen when the analyzer calls the receiver, or Connect when the analyzer listens. Enter the IP address and port, enable the connection and save. Receiver activity shows connection attempts and message outcomes. Review received results in Laboratory.
+
+Open Message actions and choose Load synthetic message, or paste an HL7 message into the field. Choose Preview result in the same menu.
+
+In Receiver activity, select a linked message outcome to read the original HL7 segments. This requires permission to view received HL7 messages at the receiver facility. Choose Copy message to copy all segments.

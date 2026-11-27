@@ -1,0 +1,50 @@
+@import "tailwindcss" source(none);
+@theme inline {
+  --color-background: var(--openldr-bg);
+  --color-foreground: var(--openldr-text);
+  --color-card: var(--openldr-surface);
+  --color-popover: var(--openldr-surface);
+  --color-popover-foreground: var(--openldr-text);
+  --color-primary: var(--openldr-primary);
+  --color-primary-foreground: var(--openldr-primary-text);
+  --color-muted: var(--openldr-surface-2);
+  --color-muted-foreground: var(--openldr-text-muted);
+  --color-accent: var(--openldr-primary-soft);
+  --color-accent-foreground: var(--openldr-text);
+  --color-border: var(--openldr-border);
+  --color-input: var(--openldr-border);
+  --color-ring: var(--openldr-primary);
+  --color-destructive: var(--openldr-danger);
+}
+@layer base {
+  * {
+    border-color: var(--openldr-border);
+  }
+}
+body {
+  margin: 0;
+  color: var(--openldr-text);
+  background: var(--openldr-bg);
+  font: 14px/1.5 var(--openldr-font, system-ui);
+}
+
+/* Studio's scrollbar thumb uses --border-2, which the plugin frame does not receive. */
+:root[data-openldr-theme="dark"] {
+  color-scheme: dark;
+  --scrollbar-thumb: #363636;
+}
+:root[data-openldr-theme="light"] {
+  color-scheme: light;
+  --scrollbar-thumb: #d4d4d8;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, var(--openldr-border)) transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, var(--openldr-border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--openldr-text-muted); }

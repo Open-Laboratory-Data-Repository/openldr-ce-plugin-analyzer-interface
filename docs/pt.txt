@@ -1,0 +1,7 @@
+Em Analisadores, escolha Adicionar analisador no menu. Introduza o ID único, o nome, o emissor HL7 e a ligação. Selecione um analisador para consultar o seu estado e a sua atividade. O ID main mantém o recetor e o histórico existentes.
+
+Em Ligação, abra o menu de três pontos e escolha Configurar ligação. Selecione Escutar quando o analisador inicia a ligação, ou Ligar quando o analisador aguarda a ligação. Introduza o endereço IP e a porta, ative a ligação e guarde. Consulte os eventos em Atividade do recetor e os resultados em Laboratory.
+
+Abra o menu Message actions e escolha Load synthetic message, ou cole uma mensagem HL7 no campo. Escolha Preview result no mesmo menu.
+
+Na Atividade do recetor, selecione um evento com ligação para ler os segmentos HL7 recebidos. É necessária permissão para consultar mensagens HL7 dessa unidade. Selecione Copiar mensagem para copiar todos os segmentos.
